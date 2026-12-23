@@ -1,3 +1,22 @@
+# 学术个人网站模板 · Academic Pages
+
+这是基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 的 Jekyll 学术网站模板副本，适合查看个人简介、论文、课程与文章如何分开维护。
+
+**访问程术当前的个人网站** · [线上主页](https://chengshu228.github.io/) · [当前网站源码](https://github.com/chengshu228/chengshu228.github.io)
+
+*This repository contains the Jekyll template. For Shu Cheng’s current portfolio, use the live site and source links above.*
+
+| 想修改的内容 | 从哪里开始 |
+| --- | --- |
+| 网站信息、作者与导航 | [站点配置](_config.yml) · [数据目录](_data/) |
+| 首页与独立页面 | [首页](_pages/about.md) · [页面集合](_pages/) |
+| 论文、教学和文章 | [论文](_publications/) · [课程](_teaching/) · [博客](_posts/) |
+| 本地预览与复用 | [Ruby 依赖](Gemfile) · [许可证](LICENSE) |
+
+以下保留原模板的使用说明与贡献方式。
+
+---
+
 
 # Academic Pages
 
