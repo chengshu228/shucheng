@@ -1,10 +1,10 @@
+[**简体中文**](https://github.com/chengshu228/shucheng/blob/master/README.md)　|　[English](https://github.com/chengshu228/shucheng/blob/master/README.en.md)
+
 # 学术个人网站模板 · Academic Pages
 
 这是基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 的 Jekyll 学术网站模板副本，适合查看个人简介、论文、课程与文章如何分开维护。
 
 **访问程术当前的个人网站** · [线上主页](https://chengshu228.github.io/) · [当前网站源码](https://github.com/chengshu228/chengshu228.github.io)
-
-*This repository contains the Jekyll template. For Shu Cheng’s current portfolio, use the live site and source links above.*
 
 | 想修改的内容 | 从哪里开始 |
 | --- | --- |
@@ -13,48 +13,30 @@
 | 论文、教学和文章 | [论文](_publications/) · [课程](_teaching/) · [博客](_posts/) |
 | 本地预览与复用 | [Ruby 依赖](Gemfile) · [许可证](LICENSE) |
 
-以下保留原模板的使用说明与贡献方式。
+## 使用模板
 
----
+以下说明整理自 [Academic Pages](https://academicpages.github.io/) 的模板文档。
 
+1. 注册 GitHub 并验证邮箱。在原模板仓库中选择 **Use this template**，将新仓库命名为 `用户名.github.io`。
+2. 编辑站点配置、首页和内容集合。PDF、压缩包等附件放在 [files](files/) 下，访问路径为 `https://用户名.github.io/files/文件名`。
+3. 在仓库设置的 Pages 页面查看部署状态。若已有 TSV 格式的论文与报告记录，可用 [markdown_generator](markdown_generator/) 中的笔记或 Python 脚本生成 Markdown。
 
-# Academic Pages
+## 本地预览
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+克隆仓库后，在安装了 Ruby 开发包、Bundler 和 Node.js 的环境中运行。以下安装命令适用于提供相应软件包的 Debian 或 Ubuntu 系统。
 
-Academic Pages is a Github Pages template for academic websites.
+```bash
+sudo apt install ruby-dev ruby-bundler nodejs
+bundle install
+jekyll serve -l -H localhost
+```
 
+打开 [本地站点](http://localhost:4000/)，修改文件后服务会重新生成页面。依赖安装失败时，应先核对 Ruby 版本与锁定依赖的兼容性。
 
-# Getting Started
+## 维护、贡献与授权
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+模板问题可通过[上游问题区](https://github.com/academicpages/academicpages.github.io/issues/new/choose)反馈，样式问题可在[讨论区](https://github.com/academicpages/academicpages.github.io/discussions)交流。
 
-See more info at https://academicpages.github.io/
+[Stuart Geiger](https://github.com/staeiou) 从 [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) 派生了此模板，后来将其独立维护。原主题版权归 Michael Rose（2016）所有，采用 [MIT 许可证](LICENSE)。模板说明中列出的维护者为 [Robert Zupko](https://github.com/rjzupkoii)。
 
-## Running Locally
-
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
-
-
-# Maintenance 
-
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+若计划向上游提交修复，请按 [Fork 指南](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)建立副本，以便[同步上游](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)。定制后的配置和正文可能产生合并冲突，建议先保存 YAML 与 Markdown 文件，再检查差异或手动应用所需补丁。
