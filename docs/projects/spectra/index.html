@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>从质谱推断分子结构 · 程术 Shu Cheng</title>
+<meta name="description" content="质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/projects/spectra/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/projects/spectra/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/projects/spectra/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/projects/spectra/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/projects/spectra/">
+<meta property="og:title" content="从质谱推断分子结构 · 程术 Shu Cheng">
+<meta property="og:description" content="质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/projects-spectra.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="从质谱推断分子结构 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="从质谱推断分子结构 · 程术 Shu Cheng">
+<meta name="twitter:description" content="质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/projects-spectra.jpg">
+<meta name="twitter:image:alt" content="从质谱推断分子结构 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","@id":"https://chengshu228.github.io/projects/spectra/#main","url":"https://chengshu228.github.io/projects/spectra/","name":"从质谱推断分子结构 · 程术 Shu Cheng","description":"质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。","image":"https://chengshu228.github.io/assets/previews/zh/projects-spectra.jpg"}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=51bd085df7">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="projects/spectra">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap page"><a class="more" href="index.html#papers/at/spectra">科研经历</a><h1>从质谱推断分子结构</h1>
+<p>模型开发 · 2022.07</p>
+<div class="affil projectByline"><span class="projectOrg" title="复旦大学">复旦大学</span><span class="subtitle">博士后 · 质谱序列建模</span></div>
+<span class="entryKeywords"><small>关键词</small><span>质谱</span><span>分子结构</span><span>SMILES</span><span>Seq2Seq</span><span>Transformer</span></span>
+<div class="studyResources" role="group" aria-label="科研资料"><div class="paperSources paperAccess projectAccess"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/MassSpectra/tree/transformer">Transformer 分支</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/MassSpectra/tree/seq2seq">Seq2Seq 分支</a></div></div></div>
+<details lang="en"><summary>Read in English</summary>
+<a class="more" href="index.html#papers/at/spectra">Research projects</a><h2>From mass spectra to molecular structures</h2>
+<p>Model development · Jul 2022</p>
+<div class="affil projectByline"><span class="projectOrg" title="Fudan University">Fudan University</span><span class="subtitle">Postdoc · Mass spectral sequence modeling</span></div>
+<span class="entryKeywords"><small>Keywords</small><span>Mass spectrometry</span><span>Molecular structure</span><span>SMILES</span><span>Seq2Seq</span><span>Transformer</span></span>
+<div class="studyResources" role="group" aria-label="Research resources"><div class="paperSources paperAccess projectAccess"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/MassSpectra/tree/transformer">Transformer branch</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/MassSpectra/tree/seq2seq">Seq2Seq branch</a></div></div></div>
+<p class="lead"><span class="projectContext">Research background</span>A mass spectrum records peaks produced by a molecule. A SMILES string describes its structure. I studied how to generate candidate SMILES strings from a sequence of spectral peaks.</p>
+<dl class="metrics"><div><dt>Model branches</dt><dd>2</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>Postdoctoral research at Fudan University</h3><p>During my postdoctoral research at Fudan University, I paired mass spectra with molecular structures, built a SMILES vocabulary and wrote training and prediction scripts for Seq2Seq and Transformer models.</p></section>
+<section class="projectStep"><h3>Method · Sequence prediction</h3><p>I paired spectra with molecular records and prepared the input peaks and target strings separately. The models read spectral sequences and predict SMILES tokens in order, framing structure inference as sequence generation.</p></section>
+<section class="projectStep"><h3>Research outputs</h3><p>I released preprocessing, training and inference code for both models so that others can examine how they encode peaks and generate candidate structures. Molecular identification accuracy still requires experimental validation.</p></section>
+</div>
+</details>
+<p class="lead"><span class="projectContext">研究背景</span>质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。</p>
+<dl class="metrics"><div><dt>模型实现分支</dt><dd>2</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>复旦大学博士后研究</h2><p>在复旦大学做博士后期间，我将质谱与分子结构数据配对，构建 SMILES 词表，为 Seq2Seq 和 Transformer 两套模型分别编写训练与预测脚本。</p></section>
+<section class="projectStep"><h2>技术方法 · 序列到序列预测</h2><p>将质谱与对应分子记录配对，分别处理输入谱峰和目标字符串。模型读取质谱序列，逐步预测 SMILES 符号，从而把结构推断转化为序列生成任务。</p></section>
+<section class="projectStep"><h2>研究成果</h2><p>我公开了两套模型的数据预处理、训练和推理代码，可分别查看谱峰如何编码、候选结构如何生成。分子鉴定准确率仍需实验验证。</p></section>
+</div></div></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=e59f73a981"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="search.js?v=b211e6a6f6"></script><script src="app.js?v=93eb6836ae"></script>
+</body></html>

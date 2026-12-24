@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng</title>
+<meta name="description" content="用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/action-clock/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/action-clock/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/action-clock/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/action-clock/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/action-clock/">
+<meta property="og:title" content="在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng">
+<meta property="og:description" content="用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-action-clock.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng">
+<meta name="twitter:description" content="用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-action-clock.jpg">
+<meta name="twitter:image:alt" content="在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/action-clock/#main","url":"https://chengshu228.github.io/articles/action-clock/","name":"在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng","description":"用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。","image":"https://chengshu228.github.io/assets/previews/zh/articles-action-clock.jpg","inLanguage":"zh-CN","headline":"在 MuJoCo 里，VLA 的一段动作该跑多久？","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=51bd085df7">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/action-clock">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">VLA/WAM</span><h1>在 MuJoCo 里，VLA 的一段动作该跑多久？</h1>
+<span class="entryKeywords"><small>关键词</small><span>MuJoCo</span><span>VLA</span><span>动作分块</span><span>控制周期</span><span>相机时间戳</span></span>
+<details lang="en"><summary>Read in English</summary><h2>How long should a VLA action chunk run in MuJoCo?</h2>
+<span class="entryKeywords"><small>Keywords</small><span>MuJoCo</span><span>VLA</span><span>Action chunking</span><span>Control interval</span><span>Camera timestamps</span></span>
+<h2>Background</h2>
+<p>Suppose the gripper starts to lift as soon as it touches a piece of litter, leaving the object behind. Did the policy command the lift too soon, or did the controller run through the grasp too quickly? Replay a fixed sequence and check when each command takes effect.</p>
+<h2>How many steps should one command last?</h2>
+<p>I integrated π0.5 and GR00T in a MuJoCo simulation of single-arm litter pickup and disposal for a room inspection robot. I compared both camera views with object motion. The timings and action IDs in this grasp-and-lift example are illustrative. Check the configuration of the policy you are integrating.</p>
+<p>Suppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60.</p>
+<h2>Switch chunks at 60 ms</h2>
+<p>Assume a vision-language-action (VLA) policy predicts four targets from one observation. The controller executes the first three, then replans from a fresh observation. For this exercise, simulation pauses during inference. Each interval below includes its start and excludes its end.</p>
+<figure class="holderFigure"><svg viewBox="0 0 360 124" role="img" aria-label="Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600"><g transform="translate(25 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A0</text></g><g transform="translate(77 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A1</text></g><g transform="translate(129 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A2</text></g><g transform="translate(181 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B0</text></g><g transform="translate(233 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B1</text></g><g transform="translate(285 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B2</text></g><path d="M24 70H336" stroke="var(--quiet)"/><g transform="translate(24 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">0</text></g><g transform="translate(102 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">30</text></g><g transform="translate(180 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">60</text></g><g transform="translate(258 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">90</text></g><g transform="translate(336 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">120</text></g><text x="180" y="114" font-weight="400">Simulation time (ms)</text></g>
+ </svg><figcaption class="waveNote">Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.</figcaption></figure>
+<dl class="guideChecks"><div><dt>0–40 ms</dt><dd>A0 and A1 each last 20 ms. The gripper approaches the piece of litter and closes around it.</dd></div><div><dt>40–60 ms</dt><dd>A2 begins the lift. After 30 physics steps in total, capture a new observation and discard the unused A3.</dd></div><div><dt>60–120 ms</dt><dd>Use the new observation to keep lifting and move toward the drop-off point. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively.</dd></div></dl>
+<h2>Trace the schedule in Python</h2>
+<p>Both cameras capture the same simulation state every 30 ms. This standalone Python 3 script traces the schedule. The first column gives simulation time in milliseconds. A view line names the most recent target before capture. A set line names the target about to take effect.</p>
+<pre class="promptText"><code>dt, hold, camera = 2, 20, 30
+assert hold % dt == camera % dt == 0
+chunks = (&quot;A0 A1 A2 A3&quot;, &quot;B0 B1 B2 B3&quot;)
+run = [a for c in chunks for a in c.split()[:3]]
+end = len(run) * hold
+last = &quot;start&quot;
+for step in range(end // dt + 1):
+    t = step * dt
+    if t % camera == 0:
+        print(t, &quot;view&quot;, last)
+    if t &lt; end and t % hold == 0:
+        last = run[t // hold]
+        print(t, &quot;set&quot;, last)</code></pre>
+<h2>At a boundary, which action does the frame show?</h2>
+<p>At 30 ms, A1 has run for five physics steps. At 60 ms, the script prints 60 view A2 followed by 60 set B0. Both cameras see the state after A2 finishes. B0 has yet to move the arm. A log that keeps only the last command written in each millisecond could incorrectly attribute that frame to B0.</p>
+<p>The last line is 120 view B2. The two chunks span six targets and 60 physics steps. Each camera captures five frames, including the initial and final states.</p>
+<h2>Find the first timing error in simulation</h2>
+<p>For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times gripper opening and object position at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.</p>
+<p>Once the timestamps agree, compare gripper closure with the moment the object leaves the ground to check contact and grip stability. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target.</p>
+<h2>Related project</h2>
+<a href="projects/arm/index.html">Room inspection robot · Litter detection and localization, single-arm pickup and disposal</a>
+</details>
+<h2>技术背景</h2>
+<p>回放单臂捡垃圾的动作时，夹爪刚碰到垃圾就开始抬升，物体还留在原地。是策略太早发出了抬升指令，还是控制器过快地执行完了抓取动作？可以先固定动作序列，逐条核对指令生效的时刻。</p>
+<h2>一个动作要保持多少步？</h2>
+<p>在查房机器人项目中，我用 MuJoCo 模拟单臂垃圾拾取与投放，接入 π0.5 和 GR00T，并用两路相机对照物体运动。下面用抓取和抬升动作演示如何核对时序。时间和动作编号均为示例，实际接入时需核对各自的策略配置。</p>
+<p>假设物理仿真每步推进 2 毫秒，控制器每 20 毫秒换一次目标。一个目标就要保持 10 个物理步。若每走一步就取下一个目标，原本要执行 60 毫秒的三个动作，6 毫秒就会用完。</p>
+<h2>在第 60 毫秒换段</h2>
+<p>设视觉语言动作模型（VLA）根据一次观测给出四个目标，控制器只执行前三个，再用新观测重新规划。为便于手算，假定推理期间仿真暂停。两段动作按下面的顺序衔接，所有区间都包含起点、不含终点。</p>
+<figure class="holderFigure"><svg viewBox="0 0 360 124" role="img" aria-label="每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600"><g transform="translate(25 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A0</text></g><g transform="translate(77 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A1</text></g><g transform="translate(129 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A2</text></g><g transform="translate(181 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B0</text></g><g transform="translate(233 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B1</text></g><g transform="translate(285 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B2</text></g><path d="M24 70H336" stroke="var(--quiet)"/><g transform="translate(24 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">0</text></g><g transform="translate(102 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">30</text></g><g transform="translate(180 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">60</text></g><g transform="translate(258 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">90</text></g><g transform="translate(336 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">120</text></g><text x="180" y="114" font-weight="400">仿真时间 (ms)</text></g>
+ </svg><figcaption class="waveNote">每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。</figcaption></figure>
+<dl class="guideChecks"><div><dt>0–40 ms</dt><dd>A0、A1 各保持 20 毫秒，让夹爪靠近垃圾并合拢。</dd></div><div><dt>40–60 ms</dt><dd>A2 开始抬升。第 30 个物理步结束时，取新观测，舍弃尚未执行的 A3。</dd></div><div><dt>60–120 ms</dt><dd>根据新观测继续抬升并向投放位置移动。B0、B1、B2 分别在 60、80、100 毫秒生效。</dd></div></dl>
+<h2>用 Python 打印执行顺序</h2>
+<p>两路相机每隔 30 毫秒从同一仿真状态取图。下面的 Python 3 脚本只推演时间表，直接运行即可。每行的首列是仿真毫秒数，view 记录取图前最近生效的目标，set 记录接下来要写入的目标。</p>
+<pre class="promptText"><code>dt, hold, camera = 2, 20, 30
+assert hold % dt == camera % dt == 0
+chunks = (&quot;A0 A1 A2 A3&quot;, &quot;B0 B1 B2 B3&quot;)
+run = [a for c in chunks for a in c.split()[:3]]
+end = len(run) * hold
+last = &quot;start&quot;
+for step in range(end // dt + 1):
+    t = step * dt
+    if t % camera == 0:
+        print(t, &quot;view&quot;, last)
+    if t &lt; end and t % hold == 0:
+        last = run[t // hold]
+        print(t, &quot;set&quot;, last)</code></pre>
+<h2>同一时刻，先看画面还是先换动作？</h2>
+<p>在 30 毫秒取图时，A1 已执行 5 步。到 60 毫秒，脚本先打印 60 view A2，再打印 60 set B0。此时两路画面记录的是 A2 执行完毕的状态，B0 还没有推动机械臂。若日志只保留同一毫秒里最后写入的动作编号，就容易把这帧画面归到 B0。</p>
+<p>最后一帧为 120 view B2。两段共执行 6 个目标、60 个物理步，每路相机各得到 5 帧，包含起始帧和结束帧。</p>
+<h2>回到仿真里查错</h2>
+<p>复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和夹爪开度和物体位置。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。</p>
+<p>时间对齐后，再对照夹爪闭合的时刻与物体离地的时刻，检查夹爪接触和抓取是否稳定。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。</p>
+<h2>相关项目</h2>
+<a href="projects/arm/index.html">查房机器人｜垃圾识别与定位、单臂拾取与投放</a>
+</article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=e59f73a981"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="search.js?v=b211e6a6f6"></script><script src="app.js?v=93eb6836ae"></script>
+</body></html>

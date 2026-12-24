@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng</title>
+<meta name="description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/room-annotation/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/room-annotation/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/room-annotation/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/room-annotation/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/room-annotation/">
+<meta property="og:title" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
+<meta property="og:description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
+<meta name="twitter:description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
+<meta name="twitter:image:alt" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/room-annotation/#main","url":"https://chengshu228.github.io/articles/room-annotation/","name":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng","description":"在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。","image":"https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg","inLanguage":"zh-CN","headline":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=51bd085df7">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/room-annotation">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">计算机视觉</span><span>AI 辅助标注 · YOLO 模型训练</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>X-AnyLabeling</span><span>Grounding DINO</span><span>SAM 2</span><span>YOLO11s</span><span>数据标注</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>一张图里有一个圆和一个三角形。模型也找出了两个目标，数量对了，标注就能直接用吗？我在测试图 shape_26.png 上遇到的结果是，分割模型给同一个三角形画了两条轮廓，却漏掉了左侧的圆。</p><p>这篇教程用同一批图片走两条训练路线。只需要位置和数量时，在 X-AnyLabeling 里画矩形框，训练 YOLO11s。需要物体边界时，标注多边形，训练 YOLO11s-seg。最后把模型加载回标注工具，逐个核对预测对象。</p><p>练习包有 28 张合成图，训练、验证、测试分别为 20、4、4 张。两条路线共用相同的图片划分。参考标注由几何坐标生成，便于检查自己的操作。文中的训练和导出结果来自这套练习数据，不能据此估算真实照片上的精度。</p><figure class="roomFlow">
+  <figcaption>从 X-AnyLabeling 标注到 YOLO 训练</figcaption>
+  <ol>
+   <li>按场景和批次划分训练集与验证集</li>
+   <li>Grounding DINO 按提示词找物体</li>
+   <li class="branches">
+    <div><b>识别与计数</b>每件物品一个框</div>
+    <div><b>需要精确边界</b>SAM 2 生成轮廓</div>
+   </li>
+   <li>人工审核，导出 YOLO 数据</li>
+   <li class="branches"><div><b>YOLO11s</b>用检测框训练</div><div><b>YOLO11s-seg</b>用分割多边形训练</div></li>
+   <li>在验证集上检查漏检、误报和轮廓偏差</li>
+  </ol>
+  <p>用自训练模型预标下一批，再交人工审核。</p>
+ </figure><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="articles/room-annotation/shapes-demo.zip">下载练习数据集（ZIP，约 352 KB）<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>01</span>准备标注工具和训练环境</h3><p>标注和训练可以用两套独立环境。先从 X-AnyLabeling 发布页选择适合操作系统的安装包。下文按 4.3.4 版的默认快捷键讲解。首次加载 AI 模型时需要下载权重，先用一张图片确认模型能正常启动。</p><p>训练示例使用 Ubuntu、Python 3.12 和 Ultralytics 8.4.224。解压练习包，在 shapes-demo 的上一级目录打开终端，依次执行下面的命令。后面的命令都在 shapes-demo 目录运行。使用已有训练环境时，可以直接进入该目录。</p><p>下面用 CPU 演示。若要用 NVIDIA 显卡，先按 PyTorch 官方说明安装与驱动兼容的版本，确认最后一行输出 True，再把训练参数 device=cpu 改为 device=0。</p>
+  <pre><code data-value="snippet-1">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install "ultralytics==8.4.224" onnx onnxruntime
+cd shapes-demo
+python -c "import torch; print(torch.cuda.is_available())"</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/releases">下载 X-AnyLabeling<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://pytorch.org/get-started/locally/">安装 PyTorch<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/quickstart/">Ultralytics 安装指南<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>02</span>打开图片，固定类别顺序</h3><p>先选一条路线练习。检测样例在 detect/images/train，分割样例在 segment/images/train。只复制几张 PNG 到新的练习目录，暂时不要复制同名 JSON。这样打开的是空白画布，原标注仍可用来对照。两种任务各用一个目录，避免同名 JSON 相互覆盖。</p><p>按 Ctrl+U 打开图片目录，选中 shape_00.png。到“文件”菜单确认已开启自动保存。默认情况下，保存后图片旁会出现同名 JSON。如果设置了其他输出目录，后续导出时要确认软件读取的是该目录。</p><p>用纯文本文件 classes.txt 固定类别，一行一个名称，不写序号、不加空行。练习包已提供这个文件。第 1 行 circle 对应编号 0，第 2 行 triangle 对应编号 1。标注、导出、训练和回载都沿用这个顺序。</p>
+  <pre><code data-value="snippet-2">circle
+triangle</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/docs/en/user_guide.md">X-AnyLabeling 操作手册<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>03</span>用 Grounding DINO 生成候选框</h3><p>按 Ctrl+A 打开自动标注面板，选择 GroundingDINO。等模型加载完成，在文本框里输入下面的英文提示词，类别之间用英文句点分隔，点击 Send。先只处理当前图片，观察每个框对应的物体和类别。</p><p>如果一个目标都没找到，先只输入 circle . 试一次，再适当降低框阈值。若同一物体出现多个框，逐一核对，删掉多余的框。文字提示只是搜索条件，返回的标签必须改成 classes.txt 里的确切名称。几何图形是练习素材，开放词汇模型可能漏检，按 R 可以手动画矩形补标。</p><p>检查矩形的四边是否贴近物体最外侧。两个相邻物体要分开画。按 D 看下一张，按 A 返回。先拿几张难度不同的图片试标，再决定是否批量运行。</p>
+  <pre><code data-value="snippet-3">circle . triangle .</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/groundingdino_swint_ogc_quant.yaml">Grounding DINO 配置<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>04</span>用 SAM 2 修轮廓，逐张复核</h3><p>切到分割练习目录。选择 GroundingSAM2，将输出类型设为 Polygon。发送同一组提示词，先检查轮廓有没有把背景或相邻目标包进来。也可以直接选交互式 SAM 2，从一个点或一个框开始。</p><p>以圆形为例，按 Q 在圆内点一下，给漏掉的区域补正点。轮廓吃进背景时按 E，在多出的区域点负点。用 +Rect 框住单个目标可以限制范围。按 B 清除当前提示重新尝试，按 F 完成当前对象，确认类别。自动结果不可靠时按 P 手动画多边形，在起点闭合。</p><p>放大查看边缘，检查同一物体有无重叠标注、类别是否正确。改好后按 Ctrl+S 保存。用左下角的审核状态区分待检查、通过和未通过，导出前单独整理已通过的图片及 JSON。按 Ctrl+B 批量预标注前，先备份已有 JSON，检查替换选项，并确认所选模型支持批处理。将已经人工确认没有目标的负样本与尚未标注的图片分开管理。</p><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/groundingdino_swint_sam2_large.yaml">GroundingSAM2 组合配置<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/facebookresearch/sam2">SAM 2 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>05</span>导出 YOLO 标签，核对第一张图</h3><p>在顶部菜单选择“导出标注 → 导出 YOLO 标注”。矩形框选 Detect，多边形选 Segment。选择 classes.txt，确认输出目录，执行导出。默认输出目录通常为 labels。保留原始 JSON，YOLO 训练读取的是与图片同名的 TXT。</p><p>打开 shape_00.txt。原图宽 640、高 480。检测行依次写类别编号、中心横坐标、中心纵坐标、宽和高。横向除以 640，纵向除以 480。圆心在 (160, 240)，直径为 160，所以第一行的宽是 0.25，高是 0.333333。</p><p>分割行从类别编号开始，后面按轮廓顺序写归一化的顶点坐标，至少三个点。下表给出同一张图的核对值。多边形的起点或绕行方向可以不同，复核时要把坐标画回原图看边界。</p><p>如果已安装 xanylabeling 命令行工具，还可以在练习包根目录执行下面的 Bash 循环。它读取图片旁的 JSON，把两种任务、三个子集分别导出到 export-check，不会覆盖练习包自带的 TXT。若 JSON 单独存放，把 --labels 后的路径改成对应目录。只有桌面版时，按上面的菜单操作即可。</p><table class="articleTable compare">
+  <caption>shape_00.png 的三个标签示例</caption>
+  <thead><tr><th scope="col">任务</th><th scope="col">物体</th><th scope="col">TXT 中的一行</th></tr></thead>
+  <tbody><tr><th scope="row">检测</th><td data-label="物体">circle</td><td data-label="TXT 中的一行">0 0.250000 0.500000 0.250000 0.333333</td></tr><tr><th scope="row">检测</th><td data-label="物体">triangle</td><td data-label="TXT 中的一行">1 0.750000 0.500000 0.250000 0.500000</td></tr><tr><th scope="row">分割</th><td data-label="物体">triangle</td><td data-label="TXT 中的一行">1 0.75 0.25 0.875 0.75 0.625 0.75</td></tr></tbody></table>
+  <pre><code data-value="snippet-5">for task in detect segment; do
+  for split in train val test; do
+    src="$task/images/$split"
+    xanylabeling convert --task xlabel2yolo --mode "$task" --images "$src" --labels "$src" --classes classes.txt --output "export-check/$task/$split"
+  done
+done</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/datasets/detect/">检测格式<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/datasets/segment/">分割格式<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>06</span>整理目录，写好数据集 YAML</h3><p>练习包已经分好数据，可以直接训练。换成自己的数据时，按采集场景或视频片段分组，再划分训练、验证和测试集。同一段视频的相邻帧放在同一组，避免模型在验证时再次看到几乎相同的图片。</p><p>以检测为例，图片 detect/images/train/shape_00.png 对应标签 detect/labels/train/shape_00.txt。验证和测试目录分别用 val 和 test。分割数据放在独立的 segment 目录，保持 images 与 labels 的层级一致。不要把矩形框和多边形混写到同一个 TXT。</p><p>下面是 detect.yaml 的完整内容。segment.yaml 只需把前三行的 detect/ 换成 segment/。命令使用 YAML 的绝对路径，图片目录相对该文件解析。第一次启动前，随机打开几对图片和标签，核对文件名、类别顺序、坐标范围和每张图的对象数。</p>
+  <pre><code data-value="snippet-6">train: detect/images/train
+val: detect/images/val
+test: detect/images/test
+names:
+  0: circle
+  1: triangle</code></pre><h3><span>07</span>训练 YOLO11s 和 YOLO11s-seg</h3><p>下面两条命令分别训练检测和分割模型，可以只运行对应任务的一条。首次运行时，Ultralytics 会尝试下载预训练权重。离线训练时把 model 改为已下载的权重路径。首次试跑时，可以把 epochs 改成 1，name 改成 smoke。确认日志里的类别和图片数量正确，再按下方示例正式训练。</p><p>这次练习用 CPU，输入尺寸 320，每批 4 张，训练 20 轮。imgsz 决定输入尺度，batch 影响内存和显存。小目标漏检时，可以试着增大 imgsz 并比较验证结果。显存不足时先减小 batch。正式训练需要按数据量和验证曲线调整轮数。</p><p>检测权重写入 training/boxes/weights，分割权重写入 training/masks/weights。best.pt 是按验证表现选出的权重，last.pt 用于从中断处恢复。重复运行可能生成 boxes2 或 masks2，后续命令中的路径以终端实际输出为准。</p>
+  <pre><code data-value="snippet-7">yolo detect train model=yolo11s.pt data="$PWD/detect.yaml" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project="$PWD/training" name=boxes plots=False
+
+yolo segment train model=yolo11s-seg.pt data="$PWD/segment.yaml" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project="$PWD/training" name=masks plots=False</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/models/yolo11/">YOLO11 模型<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/modes/train/">训练参数与断点续训<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>08</span>读验证指标，再看预测图</h3><p>先对验证集运行 val。精确率低时，重点看误报和重复预测。召回率低时，找出漏掉的目标。mAP50–95 综合多个重叠阈值下的平均精度。分割日志分别报告 Box 和 Mask，判断轮廓质量要看 Mask 一栏。</p><p>逐轮记录在各实验目录的 results.csv 中。用验证集比较训练设置和置信度阈值，确定方案后再检查留出的测试集。predict 默认会保存叠加预测的图片，输出目录见终端最后几行。这里用 conf=0.25 显示候选结果。降低阈值通常能看到更多候选，也可能带来更多误报。</p><p>下表来自本次 20 轮训练后对 best.pt 的独立验证。验证集只有 4 张图片、8 个实例，这些数字用于核对流程。两个模型评估的对象不同，不能用检测框的分数代替掩码分数。</p><table class="articleTable compare">
+  <caption>练习数据的验证结果</caption>
+  <thead><tr><th scope="col">模型与输出</th><th scope="col">精确率 / 召回率</th><th scope="col">mAP50–95</th></tr></thead>
+  <tbody><tr><th scope="row">YOLO11s 检测框</th><td data-label="精确率 / 召回率">0.930 / 1.000</td><td data-label="mAP50–95">0.873</td></tr><tr><th scope="row">YOLO11s-seg 检测框</th><td data-label="精确率 / 召回率">0.757 / 0.750</td><td data-label="mAP50–95">0.493</td></tr><tr><th scope="row">YOLO11s-seg 掩码</th><td data-label="精确率 / 召回率">0.757 / 0.750</td><td data-label="mAP50–95">0.732</td></tr></tbody></table>
+  <pre><code data-value="snippet-8">yolo detect val model=training/boxes/weights/best.pt data="$PWD/detect.yaml" split=val imgsz=320 device=cpu workers=0
+yolo segment val model=training/masks/weights/best.pt data="$PWD/segment.yaml" split=val imgsz=320 device=cpu workers=0
+
+yolo detect predict model=training/boxes/weights/best.pt source=detect/images/test imgsz=320 conf=0.25 device=cpu
+yolo segment predict model=training/masks/weights/best.pt source=segment/images/test imgsz=320 conf=0.25 device=cpu</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/modes/val/">验证指标<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/modes/predict/">预测参数<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>09</span>把训练权重导出为 ONNX</h3><p>训练得到的 .pt 文件可以直接交给 Ultralytics 验证。要在 X-AnyLabeling 里按下面的配置加载，先运行对应的导出命令。这里使用固定输入尺寸 320，保留原始模型输出，让标注工具处理置信度筛选和非极大值抑制。</p><p>两条命令都会生成名为 best.onnx 的文件，分别位于各自的 weights 目录。不要把它们复制到同一个目录后互相覆盖。导出成功后，先核对终端报告的输出路径和模型任务。</p>
+  <pre><code data-value="snippet-9">yolo export model=training/boxes/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu
+yolo export model=training/masks/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/modes/export/">Ultralytics 导出文档<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>10</span>在 X-AnyLabeling 里加载自训练模型</h3><p>打开自动标注面板，在模型下拉框选择 Load Custom Model，加载练习包根目录里的 boxes-model.yaml 或 masks-model.yaml。这里选的是模型配置，不是训练时的 detect.yaml 或 segment.yaml。若移动了权重文件，要同步修改 model_path。</p><p>下方是检测模型的配置。分割版本使用 type 为 yolo11_seg，名称改为 shapes_masks，路径指向 training/masks/weights/best.onnx。两份配置的 classes 顺序必须和训练一致。切换到自己的数据时，也要把类别列表替换成自己的标签。</p><p>先复制一张未标注的图片到空文件夹，确认已加载正确的模型。检测选矩形输出，分割选多边形输出，按 I 推理。检查同一目标在 Ultralytics 预测图和标注工具里的位置、标签与轮廓，再决定是否批量预标。</p>
+  <pre><code data-value="snippet-10">type: yolo11
+name: shapes_boxes
+display_name: Shapes boxes
+model_path: training/boxes/weights/best.onnx
+iou_threshold: 0.45
+conf_threshold: 0.25
+classes: [circle, triangle]</code></pre><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/docs/en/custom_model.md">自定义模型指南<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/yolo11s.yaml">YOLO11 检测配置<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/yolo11s_seg.yaml">YOLO11 分割配置<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>11</span>复盘一次漏检和重复标注</h3><p>回到开头的 shape_26.png。我把两个 ONNX 模型分别交给 X-AnyLabeling 的推理模块，置信度阈值设为 0.25。检测模型分别框出了圆和三角形。分割模型给出的两条轮廓都落在右侧三角形上，置信度约为 0.373 和 0.271，左侧的圆完全没有轮廓。</p><p>如果把阈值提高到 0.30，低分的重复轮廓会被过滤，漏掉的圆仍然不会出现。因此复核时要做两遍检查。第一遍从图像找标签，确认每个目标都被覆盖。第二遍从标签找物体，确认每条标注都对应一个真实且唯一的实例。</p><p>在练习副本里，可以删掉重复轮廓，给圆形补一个多边形，再检查边缘。正式迭代时，把新采集并复核过的样本加入训练集，保留原测试集，防止下一轮评估把见过的图片当成新样本。</p><figure class="roomFlow"><figcaption>同一张图，两种预测 · shape_26.png</figcaption>
+ <div style="display:grid;gap:18px;margin-top:16px">
+ <div><strong>YOLO11s</strong>
+ <svg viewBox="0 0 640 280" role="img" aria-label="两个框，分别对应圆和三角形。" style="display:block;width:100%;margin:8px 0;border-radius:8px;background:#101f35">
+ <circle cx="115" cy="124" r="76" fill="#518cf5"></circle><path d="M479 49L527 249H431Z" fill="#e39a48"></path><g fill="none" stroke-width="5" stroke-linejoin="round"><path d="M40 51H191V204H40Z M435 57H526V248H435Z" stroke="#64f1d0"></path></g></svg>
+ <span>两个框，分别对应圆和三角形。</span></div>
+ <div><strong>YOLO11s-seg</strong>
+ <svg viewBox="0 0 640 280" role="img" aria-label="实线与虚线都在右侧，左边的圆没有掩码。" style="display:block;width:100%;margin:8px 0;border-radius:8px;background:#101f35">
+ <circle cx="115" cy="124" r="76" fill="#518cf5"></circle><path d="M479 49L527 249H431Z" fill="#e39a48"></path><g fill="none" stroke-width="5" stroke-linejoin="round"><polygon points="474,48 472,76 464,84 464,106 456,114 456,146 448,156 448,172 440,180 440,208 432,218 432,236 524,238 526,230 518,220 518,196 510,188 510,164 502,156 502,130 494,120 494,98 486,90 486,66 478,60 478,50" stroke="#65f9d8"></polygon><polygon points="458,120 456,148 450,154 448,174 440,186 440,210 432,220 432,244 524,246 526,234 518,222 518,200 510,188 510,168 502,156 500,128 492,120" stroke="#f64a85" stroke-dasharray="11 6"></polygon></g></svg>
+ <span>实线与虚线都在右侧，左边的圆没有掩码。</span></div>
+ </div><p>按模型输出坐标重绘，裁去下方空白。</p></figure><h3>相关文章</h3>
+ <div class="waveRefs"><a href="articles/object-segmentation/">物品识别与分割｜篮子没动，为什么权重也是 255？<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="articles/room-annotation/shapes-demo.zip">下载练习数据集（ZIP，约 352 KB）<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/CVHub520/X-AnyLabeling">X-AnyLabeling 源码<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://docs.ultralytics.com/">Ultralytics 文档<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=e59f73a981"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="search.js?v=b211e6a6f6"></script><script src="app.js?v=93eb6836ae"></script>
+</body></html>

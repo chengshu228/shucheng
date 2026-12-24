@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng</title>
+<meta name="description" content="我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/projects/g1/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/projects/g1/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/projects/g1/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/projects/g1/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/projects/g1/">
+<meta property="og:title" content="迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng">
+<meta property="og:description" content="我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/projects-g1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng">
+<meta name="twitter:description" content="我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/projects-g1.jpg">
+<meta name="twitter:image:alt" content="迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://chengshu228.github.io/projects/g1/#main","url":"https://chengshu228.github.io/projects/g1/","name":"迎宾机器人｜舞蹈与平衡控制 · 程术 Shu Cheng","description":"我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。","image":"https://chengshu228.github.io/assets/previews/zh/projects-g1.jpg","inLanguage":"zh-CN"}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=51bd085df7">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="projects/g1">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>迎宾机器人｜舞蹈与平衡控制</h1>
+<p>研发时期 · 2026.12 – 至今</p>
+<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 动作重定向与全身控制</span></div>
+<div class="careerSkills"><span>宇树 G1</span><span>动作重定向</span><span>PPO 强化学习</span><span>全身动作跟踪</span><span>重心转移</span></div>
+<div class="studyResources projectResources" role="group" aria-label="代码、演示与相关资料"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/g1-motion-lab" aria-label="GitHub · 运动分析示例（需授权） · g1-motion-lab" title="GitHub · 用合成轨迹分析跟踪误差与收尾波动"><span>GitHub · 运动分析示例（需授权）</span></a><a class="projectVideo" target="_blank" rel="noopener noreferrer" href="assets/g1-six.mp4">视频 · 六段连跳 · MuJoCo 仿真</a><a class="projectVideo" target="_blank" rel="noopener noreferrer" href="assets/whip.mp4">视频 · Whip 舞段 · 跨仿真验证</a><a target="_blank" rel="noopener noreferrer" href="articles/g1-wave/index.html" title="用 GPU 服务器远程控制宇树 G1 挥手">G1 远程挥手教程</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="如何用 RoboTwin 为单臂垃圾拾取筛选策略？">RoboTwin 策略评测</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">完整项目代码待核实</span></span></div></div>
+<p class="careerOutcome">用一套策略控制 G1 的 29 个关节，在 MuJoCo 中完成 <strong>41.2 秒六段连跳</strong>，在 <strong>1,152 次主测试</strong>中均保持全程跟踪。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Reception robot · Dance and balance</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Motion retargeting and whole-body control</span></div>
+<div class="careerSkills"><span>Unitree G1</span><span>Motion retargeting</span><span>PPO training</span><span>Whole-body tracking</span><span>Weight transfer</span></div>
+<div class="studyResources projectResources" role="group" aria-label="Code, demos and resources"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/g1-motion-lab" aria-label="GitHub · Motion analysis example (access required) · g1-motion-lab" title="GitHub · Analyze tracking and settling with synthetic traces"><span>GitHub · Motion analysis example (access required)</span></a><a class="projectVideo" target="_blank" rel="noopener noreferrer" href="assets/g1-six.mp4">Video · Six-part dance in MuJoCo</a><a class="projectVideo" target="_blank" rel="noopener noreferrer" href="assets/whip.mp4">Video · Whip routine in two simulators</a><a target="_blank" rel="noopener noreferrer" href="articles/g1-wave/index.html" title="How to make a Unitree G1 wave from a remote GPU server">Remote waving on G1</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="Using RoboTwin to shortlist policies for single-arm litter pickup">RoboTwin evaluation</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub repositories</a><span class="affil">Full project link pending verification</span></span></div></div>
+<p class="careerOutcome">In MuJoCo, one policy controlled all 29 G1 joints through a <strong>41.2-second, six-part dance</strong> and maintained tracking throughout <strong>all 1,152 main trials</strong>.</p>
+<p class="lead"><span class="projectContext">Background</span>I’m choreographing dances for our reception robot. To link steps smoothly, it needs to shift its weight from one foot to the other as it turns. I test these transitions on a simulated Unitree G1. The six-part routine is one such experiment in MuJoCo.</p>
+<dl class="metrics"><div><dt>Main runs completed</dt><dd>1,152 / 1,152</dd></div><div><dt>Holdout runs completed</dt><dd>108 / 108</dd></div><div><dt>Horizontal pelvis error</dt><dd>8.53 cm</dd></div><div><dt>Mean absolute joint error</dt><dd>7.20°</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role · From video to 29 joints</h3><p>I retargeted human motion from monocular video to the G1’s 29 joints, trained one whole-body policy and evaluated it independently in MuJoCo. I preserved the original 37.2 seconds of choreography and added two seconds of standing and blending at each end for a 41.2-second routine.</p></section>
+<section class="projectStep"><h3>Method · Starts, turns and finishes</h3><p>I fine-tuned the baseline with proximal policy optimization (PPO) in Isaac Lab, sampling starts, turns and finishes more often. I varied actuator response, communication delay, friction and mass, and penalized ankle motion near joint limits and insufficient wrist clearance. I exported the policy to ONNX and retested it at 200 Hz physics and 50 Hz control.</p></section>
+<section class="projectStep"><h3>Results · Nine simulation conditions</h3><p>Under combined delay, jitter and dynamics changes, the baseline lost tracking five times. The revised policy completed all 128 trials. Across nine conditions used for policy selection, it completed 1,152 of 1,152 runs, with 8.53 cm horizontal pelvis error and 7.20° mean absolute joint-angle error. After selection, it completed all 108 additional trials with new random seeds.</p></section>
+<section class="projectStep"><h3>Limitations · Remaining motion issues</h3><p>In the main evaluation, episodes with joint-limit violations, inadequate wrist clearance or self-collision fell from 482 to 207. Episodes with self-collision rose from 25 to 30, and torque saturation occurred in 835 runs with the revised policy. Completion measures uninterrupted tracking. The six-part dance has yet to be tested on hardware. The hardware results below cover a separate waving task.</p></section>
+</div>
+</details>
+<p class="lead"><span class="projectContext">项目背景</span>我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。</p>
+<dl class="metrics"><div><dt>主测试全程跟踪</dt><dd>1,152 / 1,152</dd></div><div><dt>独立补测全程跟踪</dt><dd>108 / 108</dd></div><div><dt>骨盆水平位置误差</dt><dd>8.53 cm</dd></div><div><dt>关节角平均绝对误差</dt><dd>7.20°</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责 · 从视频到 29 个关节</h2><p>我将单目视频中的人体动作重定向到 G1 的 29 个关节，训练一套全身跟踪策略，在独立的 MuJoCo 环境中复测。我保留 37.2 秒的原始舞序，在首尾各加入 2 秒的站立与平滑过渡，全程 41.2 秒。</p></section>
+<section class="projectStep"><h2>技术方法 · 起步、转身与收势</h2><p>我在 Isaac Lab 中用近端策略优化（PPO）继续训练基线策略，提高起步、转身和收势片段的采样频率。训练时改变电机响应、通信延迟、摩擦和质量参数，惩罚踝关节接近限位和手腕过于靠近身体的动作。导出 ONNX 后，在 200 Hz 物理仿真、50 Hz 控制频率下复测。</p></section>
+<section class="projectStep"><h2>实验结果 · 9 种仿真工况</h2><p>延迟、抖动与动力学变化叠加时，基线策略失跟 5 次，改进策略完成 128/128 次。用于选型的 9 组主测试共完成 1,152/1,152 次跟踪，骨盆水平位置误差为 8.53 cm，关节角平均绝对误差为 7.20°。选定策略后，使用新随机种子补测 108 次，全部完成。</p></section>
+<section class="projectStep"><h2>结果边界 · 仍需优化的动作</h2><p>在主测试中，出现关节越界、腕部空间不足或自碰撞的回合从 482 个降至 207 个。其中发生自碰撞的回合从 25 个增至 30 个，改进策略还在 835 个回合中出现过力矩饱和。全程跟踪只说明动作没有中断。六段舞蹈尚未在真机上验证，文末的真机结果来自独立挥手测试。</p></section>
+</div>
+<h2>Whip 舞段 · 跨仿真验证</h2><p>我根据支撑脚设计起步与收尾的过渡动作。在三倍中途扰动下，优化后的策略在 Isaac Lab 中有 62 次稳定收尾，在 MuJoCo 中有 56 次。两组各测试 64 次，单独统计 Whip 舞段的表现。</p>
+</div></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=e59f73a981"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="search.js?v=b211e6a6f6"></script><script src="app.js?v=93eb6836ae"></script>
+</body></html>

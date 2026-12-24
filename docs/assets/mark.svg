@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-label="Shu Cheng · SC" fill="none">
+  <circle cx="56" cy="56" r="55" fill="#07162D" stroke="#36526E" stroke-width="2"/>
+  <g stroke="#EFF6FF" stroke-width="10.3">
+    <path d="M96 40.5 A22.5 22.5 0 1 0 96 71.5"/>
+    <path d="M46 39.4 Q41.8 33.5 33.5 33.5 H30 A11.25 11.25 0 0 0 30 56 H39 A11.25 11.25 0 0 1 39 78.5 H32 Q21 78.5 15.5 71.4" stroke="#07162D" stroke-width="18.2"/>
+    <path d="M46 39.4 Q41.8 33.5 33.5 33.5 H30 A11.25 11.25 0 0 0 30 56 H39 A11.25 11.25 0 0 1 39 78.5 H32 Q21 78.5 15.5 71.4"/>
+  </g>
+  <circle cx="79.7" cy="56" r="5" fill="#7FCAFF"/>
+</svg>
