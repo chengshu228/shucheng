@@ -164,28 +164,61 @@ function profileIntroduction(){
  </details>`
 }
 const mobilePortfolio=matchMedia('(max-width:700px)')
-function mobileSummary(){
- return `<p class="lead">${t('我在上海研发服务机器人的视觉感知与运动控制算法，研究 VLA、WAM 和世界模型。','I build perception and motion control systems for service robots in Shanghai and study VLAs, WAMs and world models.')}</p>
- <dl class="mobileStats">
-  <div><dt>${t('机器学习经验','Years in ML')}</dt><dd>8+${t('<small> 年</small>','')}</dd></div>
-  <div><dt>${t('候选模型','Models tested')}</dt><dd>19</dd></div>
-  <div><dt>${t('操作任务','Benchmark tasks')}</dt><dd>50</dd></div>
- </dl>`
-}
+const careerCases = [
+ [
+  "pipes",
+  "管网泄漏检测",
+  "Water leak detection",
+  "F1 = 0.94",
+  "我在香港科技大学负责 ITF 子课题的算法研究，用水力仿真数据预训练 1D-CNN，再用少量现场数据微调。高层住宅现场测试的泄漏检测 F1 达到 0.94。",
+  "At HKUST, I led algorithm development for an ITF subproject. I pretrained a 1D CNN on hydraulic simulations and fine-tuned it on limited field data. It achieved an F1 score of 0.94 in a high-rise residential building."
+ ],
+ [
+  "wsi",
+  "病理图像分级",
+  "Pathology image grading",
+  "96%",
+  "我在复旦大学负责图像预处理、特征提取和迁移学习训练。模型按中性粒细胞密度对 5 万余个病理图像块进行三级分类，图像块分类准确率为 96%。",
+  "At Fudan University, I preprocessed images, extracted features and trained a model using transfer learning. It classified over 50,000 patches into three neutrophil density grades with 96% patch-level accuracy."
+ ],
+ [
+  "esg",
+  "招聘文本分类",
+  "Job posting classification",
+  "≈3 TB",
+  "我在南方科技大学参与清洗约 3 TB 招聘文本，设计大模型辅助标注流程，用人工复核的样本微调 FinBERT，实现环境、社会和非 ESG 三类文本的自动分类。",
+  "At SUSTech, I helped clean about 3 TB of job postings. I designed an LLM-assisted labeling workflow and fine-tuned FinBERT on human-reviewed examples to classify text as environmental, social or non-ESG."
+ ],
+ [
+  "robotwin",
+  "机器人模型评测",
+  "Robotics benchmarking",
+  [
+   "19 个模型",
+   "19 models"
+  ],
+  "我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境。针对 19 个模型各自支持的任务，我比较了成功率、跨场景表现和 GPU 需求。",
+  "I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks. For each of 19 models, I compared success rates, generalization across scenes and GPU requirements on the tasks it supported."
+ ]
+]
 function hero(){
- const mobile=mobilePortfolio.matches
- const links=`<div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div>`
- return `<section class="hero">
- <picture><source media="(max-width:730px)" srcset="assets/hero-1000.webp"><source media="(max-width:1550px)" srcset="assets/hero-1680.webp"><img fetchpriority="high" alt="${t('银色人形机器人概念图','Concept render of a silver humanoid robot')}" src="assets/hero-2117.webp"></picture>
- <div class="wrap intro">
- <div class="kicker">ROBOTICS &amp; EMBODIED AI</div>
+ const cases=careerCases.map(([id,zh,eng,value,cn,english])=>`
+ <a class="careerCase" href="${href(byId[id])}">
+ <h3>${t(zh,eng)} ${icon('arrow',16)}</h3><b>${txt(value)}</b>
+ <p>${t(cn,english)}</p></a>`).join('')
+ return `<section class="career"><div class="wrap careerGrid">
+ <div class="careerBio">
+ <div class="kicker">MACHINE LEARNING &amp; DATA SCIENCE</div>
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
- <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
- ${mobile?mobileSummary():profileIntroduction()+motto}
- <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 舞蹈试验','G1 dance trial')}<span>${t('41 秒','41s')}</span></button></div>
- ${mobile?`<div class="profileLinks"><details class="mobileBio"><summary><span>${t('完整介绍','Full bio')}</span><span>${t('收起介绍','Close bio')}</span>${icon('down',16)}</summary>${profileIntroduction()}${motto}</details>${links}</div>`:links}
+ <h2>${t('机器学习 · 数据科学 · 算法工程','Machine Learning & Data Science')}</h2>
+ <p>${txt(["我在上海从事算法研发，拥有 8 年以上机器学习研究与工程经验，博士毕业于中国科学院大学。", "I’m a Shanghai-based machine learning engineer with over eight years of research and engineering experience. I hold a PhD from the University of Chinese Academy of Sciences."])}</p><p>${txt(["我负责从原始数据清洗、标注到模型训练、评测和部署的工作。在工业监测项目中，我用仿真数据解决现场标注样本不足的问题。在商用机器人项目中，我通过 ROS 2 部署视觉算法，完成相机标定和接口联调。", "My work spans data preparation, labeling, training, evaluation and deployment. In industrial monitoring, I used simulated data to train models when labeled field samples were scarce. For commercial robots, I deployed vision models with ROS 2, calibrated cameras and tested the interfaces."])}</p>
+ <div class="actions"><a class="btn primary" href="${go('experience')}">${t('工作与教育经历','Experience')}${icon('next',17)}</a>
+ <a class="btn" href="https://chengshu228.github.io/${en?'en/':''}">${t('完整作品集','Full portfolio')}${icon('arrow',16)}</a></div>
+ <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div>
  </div>
- </section>`}
+ <div class="careerResults"><h2>${t('项目职责与验证结果','Project work and results')}</h2>${cases}</div>
+ </div></section>`
+}
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
  robotwin:['GitHub · 评测示例（需授权）','GitHub · Evaluation example (access required)'],
@@ -1819,11 +1852,11 @@ function render(reset=false){
   }
   year='all';q='';reverse=false
  }
- const chosen=item?[item.group==='studies'?studyFullTitle(item):txt(item.title),item.outcome&&txt(item.sub)].filter(Boolean).join(' · '):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
+ const chosen=item?[item.group==='studies'?studyFullTitle(item):txt(item.title),item.outcome&&txt(item.sub)].filter(Boolean).join(' · '):k==='home'?t('机器学习与数据科学','Machine Learning & Data Science'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
  const summary=item?.outcome?txt(item.outcome).join(''):item?txt(item.desc):hasReader()?readerSummary():({
-  home:t("程术，具身智能算法工程师，中国科学院大学博士，先后在复旦大学、香港理工大学和香港科技大学从事博士后研究。现于上海研发服务机器人的视觉感知与运动控制算法，负责迎宾机器人舞蹈控制与查房机器人垃圾识别、定位和单臂抓取。","Shu Cheng develops visual perception and motion control algorithms for service robots in Shanghai. He earned his PhD at the University of Chinese Academy of Sciences and conducted postdoctoral research at Fudan University, The Hong Kong Polytechnic University and the Hong Kong University of Science and Technology."),
+  home:txt(["中国科学院大学博士，8 年以上机器学习研究与工程经验。查看我在工业监测、医学影像、自然语言处理和机器人评测中的职责、方法与验证结果。", "PhD from UCAS with over eight years in machine learning. Explore my contributions and results in industrial monitoring, medical imaging, NLP and robotics."]),
   about:t(`程术的研究与工程经历、${technologyTopics.length} 个核心技术方向及联系方式。`,`Research, engineering experience, ${technologyTopics.length} core technology areas and contact details for Shu Cheng.`),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
  })[k]
